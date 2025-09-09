@@ -414,7 +414,12 @@
                 if (!tags.includes(tag)) tags.push(tag);
             });
             saveData();
-            renderTasks();
+            // Clear filters to ensure the new task is visible
+            searchInput.value = '';
+            categoryFilter.value = '';
+            priorityFilter.value = '';
+            statusFilter.value = '';
+            applyFilters();
             modal.classList.add('hidden');
             taskForm.reset();
         });
